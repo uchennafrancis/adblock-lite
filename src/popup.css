@@ -101,7 +101,8 @@ body[data-state="off"] {
   background: var(--surface);
 }
 
-.metric--lead {
+.metric--lead,
+.metric--wide {
   grid-column: 1 / -1;
 }
 
