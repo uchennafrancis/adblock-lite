@@ -53,7 +53,7 @@ body[data-state="off"] {
   transition: fill var(--duration-fast) var(--ease-out);
 }
 
-.brand-check {
+.brand-cross {
   fill: none;
   stroke: #0f1a2b;
   stroke-width: 2.2;
