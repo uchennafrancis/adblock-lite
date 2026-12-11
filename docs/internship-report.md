@@ -67,7 +67,7 @@ Content scripts may only call read-only cosmetic messages. Messages that change 
 Pipeline: download over HTTPS (25 s timeout, 15 MB cap) → parse line by line → validate regexes with `isRegexSupported` → plausibility check (an update is rejected if it has less than 50% of the previously supported filters) → atomic `updateDynamicRules()` → save the list data only after Chrome accepts it. On any failure, the previous rules and data remain.
 
 ### 3.5 Data storage and permissions
-Storage keys: `enabled`, `allowlistedSites`, `customFilters`, `filterLists` (metadata), `listData:<id>` (compiled rules), `ruleRanges`, `ruleReport`, `observedBlockedCount`. Permission rationale: see README → Permissions. The broad host permission from the original plan was replaced by `https://easylist.to/*` plus optional per-site permissions.
+Storage keys: `enabled`, `allowlistedSites`, `customFilters`, `filterLists` (metadata), `listData:<id>` (compiled network rules), `listCosmetic:<id>` (hide filters, kept separate so they load quickly when the service worker restarts), `ruleRanges`, `ruleReport`, `observedBlockedCount`. Permission rationale: see README → Permissions. The broad host permission from the original plan was replaced by `https://easylist.to/*` plus optional per-site permissions.
 
 ## 4. Implementation
 
@@ -103,7 +103,7 @@ The toolbar badge uses `displayActionCountAsBadgeText`. The popup shows the per-
 | Non-HTTP page | Allowlist button disabled | [MEASURE] |
 
 ### Parser unit tests
-`npm test`: 58 tests across the parser, rule compiler, cosmetic engine and settings validation. `npm run coverage`: [paste your coverage table].
+`npm test`: 62 tests across the parser, rule compiler, cosmetic engine, list storage and settings validation. `npm run coverage`: [paste your coverage table].
 
 ### Network-blocking tests
 Using `npm run serve:fixtures`: doubleclick and googlesyndication probes are blocked, and example.com loads. [MEASURE with protection on / off / allowlisted]

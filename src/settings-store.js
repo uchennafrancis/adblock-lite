@@ -99,7 +99,11 @@ export function updateSettings(mutator) {
   return result;
 }
 
+// A list is stored in two parts. Chrome stops the idle service worker after about 30 s, so the
+// hide filters are re-read often and must load fast: they are kept apart from the much larger
+// network rules, as one JSON string because storage is slow to read many small objects.
 const listDataKey = id => `listData:${id}`;
+const listCosmeticKey = id => `listCosmetic:${id}`;
 
 export async function getListData(id) {
   const key = listDataKey(id);
@@ -107,12 +111,19 @@ export async function getListData(id) {
   return stored[key] ?? null;
 }
 
-export function setListData(id, data) {
-  return chrome.storage.local.set({ [listDataKey(id)]: data });
+export async function getListCosmetic(id) {
+  const key = listCosmeticKey(id);
+  const stored = await chrome.storage.local.get(key);
+  if (typeof stored[key] === "string") return JSON.parse(stored[key]);
+  return (await getListData(id))?.cosmetic ?? null; // old one-part format; the next list update replaces it
+}
+
+export function setListData(id, { cosmetic, ...data }) {
+  return chrome.storage.local.set({ [listDataKey(id)]: data, [listCosmeticKey(id)]: JSON.stringify(cosmetic) });
 }
 
 export function removeListData(id) {
-  return chrome.storage.local.remove(listDataKey(id));
+  return chrome.storage.local.remove([listDataKey(id), listCosmeticKey(id)]);
 }
 
 /** Signals content scripts and the cosmetic cache that cosmetic filters changed. */

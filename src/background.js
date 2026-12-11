@@ -12,7 +12,8 @@ import { findRuleRange, RULE_KIND } from "./rule-compiler.js";
 import { filterSupportedRegexRules, getRuleLimits, queueSync } from "./rule-sync.js";
 import {
   BUILTIN_COSMETIC_FILTERS, BUILTIN_LIST_ID, LIST_KIND, RUNTIME_DEFAULTS, STATIC_RULESET_ID,
-  bumpCosmeticRevision, createDefaultSettings, createListId, getListData, getSettings, removeListData, updateSettings
+  bumpCosmeticRevision, createDefaultSettings, createListId, getListCosmetic, getListData, getSettings,
+  removeListData, updateSettings
 } from "./settings-store.js";
 import { buildExport, parseImport } from "./settings-transfer.js";
 import { LIMITS } from "./validation.js";
@@ -140,12 +141,12 @@ async function collectCosmeticSources(settings) {
   const sources = [];
   if (settings.filterLists[BUILTIN_LIST_ID]?.enabled) sources.push(parseFilterList(BUILTIN_COSMETIC_FILTERS).cosmetic);
   sources.push(parseFilterList(settings.customFilters).cosmetic);
-  for (const list of Object.values(settings.filterLists)) {
-    if (!list.enabled || list.kind !== LIST_KIND.REMOTE) continue;
-    const data = await getListData(list.id);
-    if (data?.cosmetic) sources.push(data.cosmetic);
-  }
-  return sources;
+  const enabledLists = Object.values(settings.filterLists).filter(list => list.enabled && list.kind === LIST_KIND.REMOTE);
+  // One unreadable list must not stop hiding for the others.
+  const listSources = await Promise.all(enabledLists.map(list =>
+    getListCosmetic(list.id).catch(logError(`Could not read hide filters for "${list.title}"`))
+  ));
+  return [...sources, ...listSources.filter(Boolean)];
 }
 
 function parseWebUrl(value) {
