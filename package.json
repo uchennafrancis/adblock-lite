@@ -1,0 +1,16 @@
+{
+  "name": "clearshield-adblocker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ClearShield Ad Blocker — a Manifest V3 Chrome extension.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/** \"tests/*.test.js\"",
+    "serve:fixtures": "node tools/serve-fixtures.mjs",
+    "build:ruleset": "node tools/build-static-ruleset.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

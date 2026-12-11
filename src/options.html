@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearShield settings</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="eyebrow">ClearShield Ad Blocker</p>
+      <h1>Filter lists &amp; settings</h1>
+      <p class="protection" id="protection" data-state="loading">Loading…</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel--capacity" aria-labelledby="capacityHeading">
+      <h2 id="capacityHeading">Rule capacity</h2>
+      <p class="panel-lede">Chrome limits how many dynamic rules an extension may install. Rules beyond the quota are deferred, never silently dropped.</p>
+      <div id="capacity" class="capacity"></div>
+      <p id="syncError" class="alert" role="alert" hidden></p>
+    </section>
+
+    <section class="panel panel--lists" aria-labelledby="listsHeading">
+      <div class="panel-head">
+        <h2 id="listsHeading">Filter lists</h2>
+        <div class="panel-actions">
+          <label class="inline-check"><input type="checkbox" id="autoUpdate"> Update daily</label>
+          <button type="button" id="updateAll" class="btn">Update all now</button>
+        </div>
+      </div>
+      <div id="listGroups"></div>
+
+      <form id="addListForm" class="add-list" autocomplete="off">
+        <h3>Subscribe to a list</h3>
+        <p class="hint">HTTPS only. Chrome will ask for permission to download from the list's site. Respect each list's licence and attribution terms.</p>
+        <div class="add-list-fields">
+          <label>URL <input type="url" id="listUrl" required placeholder="https://example.org/filters.txt"></label>
+          <label>Name <input type="text" id="listTitle" maxlength="120" placeholder="Optional"></label>
+          <label>Category
+            <select id="listCategory">
+              <option value="ads">Advertising</option>
+              <option value="privacy">Tracking &amp; privacy</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary">Add list</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="customHeading">
+      <h2 id="customHeading">Custom filters</h2>
+      <p class="panel-lede">One Adblock Plus–style filter per line, e.g. <code>||ads.example^</code> or <code>example.com##.promo</code>. Unsupported syntax is reported, not guessed.</p>
+      <textarea id="customFilters" rows="9" spellcheck="false"></textarea>
+      <div class="row">
+        <button type="button" id="saveCustom" class="btn btn--primary">Save filters</button>
+        <span id="customSummary" class="hint"></span>
+      </div>
+      <ul id="customRejected" class="rejected-list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="allowHeading">
+      <h2 id="allowHeading">Allowlisted sites</h2>
+      <p class="panel-lede">ClearShield does not block or hide anything on these sites or their subdomains.</p>
+      <form id="addSiteForm" class="row" autocomplete="off">
+        <input type="text" id="siteInput" placeholder="example.com" aria-label="Domain to allowlist">
+        <button type="submit" class="btn">Add site</button>
+      </form>
+      <ul id="siteList" class="site-list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="backupHeading">
+      <h2 id="backupHeading">Backup &amp; reset</h2>
+      <p class="panel-lede">Exports contain settings, the allowlist, custom filters and subscriptions — no browsing data.</p>
+      <div class="row row--wrap">
+        <button type="button" id="exportSettings" class="btn">Export settings</button>
+        <label class="btn" for="importFile">Import settings…</label>
+        <input type="file" id="importFile" accept="application/json,.json" class="visually-hidden">
+        <button type="button" id="resetStats" class="btn btn--ghost">Reset statistics</button>
+        <button type="button" id="resetSettings" class="btn btn--danger">Reset to defaults</button>
+      </div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearShield</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body data-state="loading">
+  <main class="popup">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/>
+          <path class="brand-check" d="m8.5 12 2.5 2.5 4.5-5"/>
+        </svg>
+        <span>ClearShield</span>
+      </div>
+      <label class="switch" title="Turn protection on or off">
+        <input type="checkbox" id="enabled" role="switch" disabled>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span class="visually-hidden">Protection enabled</span>
+      </label>
+    </header>
+
+    <p class="status" id="status">Loading settings…</p>
+
+    <section class="site" aria-labelledby="siteHeading">
+      <h2 id="siteHeading" class="eyebrow">This site</h2>
+      <p class="site-host" id="siteHost">—</p>
+      <button type="button" id="siteToggle" class="btn btn--block" disabled>Allow ads on this site</button>
+      <button type="button" id="reloadTab" class="btn btn--ghost btn--block" hidden>Reload page to apply</button>
+    </section>
+
+    <dl class="metrics">
+      <div class="metric metric--lead">
+        <dt>Blocked on this page</dt>
+        <dd id="tabBlocked">—</dd>
+      </div>
+      <div class="metric">
+        <dt>Network rules</dt>
+        <dd id="ruleCount">—</dd>
+      </div>
+      <div class="metric">
+        <dt>Cosmetic filters</dt>
+        <dd id="cosmeticCount">—</dd>
+      </div>
+      <div class="metric">
+        <dt>Observed total</dt>
+        <dd id="observedCount">—</dd>
+      </div>
+    </dl>
+    <p class="note" id="statsNote"></p>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <footer class="popup-footer">
+      <button type="button" id="openOptions" class="btn btn--link">Filter lists &amp; settings →</button>
+    </footer>
+  </main>
+</body>
+</html>

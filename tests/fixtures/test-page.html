@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearShield test page</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; }
+    .case { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; }
+    .result { font-family: ui-monospace, monospace; font-weight: 600; }
+    .pass { color: #0d7f57; } .fail { color: #b3261e; }
+    code { background: #eee; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>ClearShield test page</h1>
+  <p>Serve with <code>npm run serve:fixtures</code> and open <code>http://127.0.0.1:8080/</code>. Results update automatically; compare them with protection on, off and with this site allowlisted.</p>
+
+  <h2>Network blocking (built-in rules)</h2>
+  <div id="network"></div>
+
+  <h2>Cosmetic filtering</h2>
+  <p>Elements marked “should hide” must disappear while protection is on. Elements marked “must stay” guard against false positives.</p>
+  <div class="ad-banner case" data-expect="hidden">.ad-banner — should hide</div>
+  <div data-ad="1" class="case" data-expect="hidden">[data-ad] — should hide</div>
+  <div class="sponsored-ad case" data-expect="hidden">.sponsored-ad — should hide</div>
+  <div class="adventure case" data-expect="visible">.adventure — must stay</div>
+  <div class="header case" data-expect="visible">.header — must stay</div>
+  <div class="clearshield-custom-test case" data-expect="custom">Custom filter target — add <code>127.0.0.1##.clearshield-custom-test</code></div>
+  <div id="dynamic"></div>
+
+  <h2>Results</h2>
+  <div id="results"></div>
+
+  <script src="test-page.js"></script>
+</body>
+</html>

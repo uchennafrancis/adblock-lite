@@ -1,0 +1,149 @@
+body {
+  width: 320px;
+  --state: var(--muted);
+  --state-wash: var(--surface-sunk);
+}
+
+body[data-state="on"] {
+  --state: var(--on);
+  --state-wash: var(--on-wash);
+}
+
+body[data-state="paused"] {
+  --state: var(--paused);
+  --state-wash: var(--paused-wash);
+}
+
+body[data-state="off"] {
+  --state: var(--off);
+  --state-wash: var(--off-wash);
+}
+
+.popup {
+  display: grid;
+  gap: 14px;
+  padding: 0 16px 14px;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -16px;
+  padding: 14px 16px;
+  color: #f4f1ea;
+  background: #0f1a2b;
+  border-bottom: 4px solid var(--state);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  fill: var(--state);
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.brand-check {
+  fill: none;
+  stroke: #0f1a2b;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.masthead .switch-track {
+  background: #3a4a63;
+}
+
+.status {
+  margin: 0;
+  padding: 10px 12px;
+  font-weight: 650;
+  color: var(--state);
+  background: var(--state-wash);
+  border-radius: var(--radius-sm);
+}
+
+.site {
+  display: grid;
+  gap: 8px;
+}
+
+.site-host {
+  margin: -4px 0 2px;
+  font: 600 15px/1.3 var(--font-data);
+  overflow-wrap: anywhere;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.metric {
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.metric--lead {
+  grid-column: 1 / -1;
+}
+
+.metric dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.metric dd {
+  margin: 2px 0 0;
+  font: 600 18px/1.2 var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric--lead dd {
+  font-size: 30px;
+  color: var(--state);
+}
+
+.note {
+  margin: -6px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.message {
+  margin: 0;
+  min-height: 1lh;
+  font-size: 12px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message--error {
+  color: var(--off);
+}
+
+.popup-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
