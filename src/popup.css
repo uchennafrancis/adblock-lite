@@ -101,8 +101,7 @@ body[data-state="off"] {
   background: var(--surface);
 }
 
-.metric--lead,
-.metric--wide {
+.metric--lead {
   grid-column: 1 / -1;
 }
 
@@ -120,12 +119,6 @@ body[data-state="off"] {
 .metric--lead dd {
   font-size: 30px;
   color: var(--state);
-}
-
-.note {
-  margin: -6px 0 0;
-  font-size: 11px;
-  color: var(--muted);
 }
 
 .message {

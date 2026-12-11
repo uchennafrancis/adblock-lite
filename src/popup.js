@@ -10,8 +10,6 @@ const ui = {
   tabBlocked: byId("tabBlocked"),
   ruleCount: byId("ruleCount"),
   cosmeticCount: byId("cosmeticCount"),
-  observedCount: byId("observedCount"),
-  statsNote: byId("statsNote"),
   message: byId("message"),
   openOptions: byId("openOptions")
 };
@@ -57,10 +55,6 @@ async function render() {
   const dynamicRules = state.enabled ? state.ruleReport?.dynamicRules ?? 0 : 0;
   ui.ruleCount.textContent = formatCount(state.staticRuleCount + dynamicRules);
   ui.cosmeticCount.textContent = formatCount(state.cosmeticFilterCount);
-  ui.observedCount.textContent = state.isDevelopmentBuild ? formatCount(state.observedBlockedCount) : "n/a";
-  ui.statsNote.textContent = state.isDevelopmentBuild
-    ? "Observed total counts blocks seen while the extension runs unpacked."
-    : "Chrome only reports per-page counts for packaged installs; see the toolbar badge.";
 
   if (tab.tabId !== null) renderTabStats(tab.tabId);
 }

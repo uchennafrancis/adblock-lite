@@ -63,7 +63,7 @@ Each list's **Compatibility report** on the settings page shows its rejected fil
 | Permission | Why |
 |---|---|
 | `declarativeNetRequest` | Block and allow requests in the browser's network engine |
-| `declarativeNetRequestFeedback` | Count blocked requests per tab (`getMatchedRules`) and, in developer mode, the observed total |
+| `declarativeNetRequestFeedback` | Count blocked requests per tab (`getMatchedRules`) |
 | `storage`, `unlimitedStorage` | Settings and compiled filter lists (EasyList is several MB) |
 | `alarms` | Daily filter-list updates |
 | `activeTab` | Read the current tab's hostname when you open the popup |
@@ -80,7 +80,7 @@ ClearShield sends no analytics, stores no browsing history, and never executes f
   node tools/build-static-ruleset.mjs easylist.txt rules/easylist.json
   ```
   Then add the file to `declarative_net_request.rule_resources` in `manifest.json`.
-- **Statistics.** The badge and "blocked on this page" come from Chrome and cover only recent activity. `getMatchedRules` is quota-limited, and the popup shows "—" with the reason when it is unavailable. "Observed total" works only for unpacked installs.
+- **Statistics.** The badge and "blocked on this page" come from Chrome and cover only recent activity. `getMatchedRules` is quota-limited, and the popup shows "—" with the reason when it is unavailable.
 - **Cosmetic engine.** It hides elements with a page stylesheet, so a hostile page could remove or override it. The engine re-attaches the stylesheet if it is removed.
 - **Script-created iframes.** Content scripts do not run in `about:blank` or `srcdoc` frames, so only the parent page's hiding rules reach them. Network blocking still applies inside them.
 

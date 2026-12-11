@@ -18,7 +18,6 @@ export const BUILTIN_COSMETIC_FILTERS = [
 ].join("\n");
 
 export const RUNTIME_DEFAULTS = Object.freeze({
-  observedBlockedCount: 0,
   ruleReport: null,
   ruleRanges: [],
   lastSyncError: null,

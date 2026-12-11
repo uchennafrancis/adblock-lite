@@ -301,10 +301,6 @@ byId("importFile").addEventListener("change", event => {
   }, ({ warnings }) => (warnings.length ? `Imported with warnings: ${warnings.join("; ")}` : "Settings imported"));
 });
 
-byId("resetStats").addEventListener("click", () => {
-  run(() => send("RESET_STATS"), () => "Statistics reset");
-});
-
 byId("resetSettings").addEventListener("click", () => {
   if (!window.confirm("Reset all ClearShield settings, lists and custom filters to their defaults?")) return;
   customDirty = false;

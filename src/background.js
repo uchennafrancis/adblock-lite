@@ -21,7 +21,6 @@ import { LIMITS } from "./validation.js";
 const DNR = chrome.declarativeNetRequest;
 const UPDATE_ALARM = "clearshield-filter-update";
 const UPDATE_INTERVAL_MINUTES = 24 * 60;
-const STATS_FLUSH_DELAY_MS = 2_000;
 const MAX_GENERIC_TOKENS = 500;
 const MAX_TOKEN_LENGTH = 256;
 const EXTENSION_ORIGIN = chrome.runtime.getURL("");
@@ -66,12 +65,9 @@ async function runScheduledUpdate() {
 }
 
 // ---------------------------------------------------------------------------
-// Statistics. onRuleMatchedDebug only fires for unpacked (developer-mode) installs,
-// so this is an *observed* count; the toolbar badge shows Chrome's own per-tab count.
+// Statistics: how many requests Chrome recently blocked on one tab.
 
 let cachedRanges = null;
-let pendingBlocked = 0;
-let flushTimer = null;
 
 async function getRuleRanges() {
   if (cachedRanges === null) {
@@ -89,25 +85,6 @@ function isBlockingMatch(rule, ranges) {
   if (rule.rulesetId === STATIC_RULESET_ID) return true; // the packaged ruleset only blocks
   if (rule.rulesetId !== DNR.DYNAMIC_RULESET_ID) return false;
   return findRuleRange(ranges, rule.ruleId)?.kind === RULE_KIND.BLOCK;
-}
-
-DNR.onRuleMatchedDebug?.addListener(async info => {
-  if (!isBlockingMatch(info.rule, await getRuleRanges())) return;
-  pendingBlocked += 1;
-  if (flushTimer === null) flushTimer = setTimeout(flushBlockedCount, STATS_FLUSH_DELAY_MS);
-});
-
-async function flushBlockedCount() {
-  flushTimer = null;
-  const increment = pendingBlocked;
-  pendingBlocked = 0;
-  try {
-    const { observedBlockedCount } = await chrome.storage.local.get({ observedBlockedCount: 0 });
-    await chrome.storage.local.set({ observedBlockedCount: observedBlockedCount + increment });
-  } catch (error) {
-    pendingBlocked += increment; // retry on the next flush
-    logError("Could not save statistics")(error);
-  }
 }
 
 async function getTabStats(tabId) {
@@ -229,11 +206,9 @@ async function getUiState() {
     updating: getActiveUpdates(),
     ruleReport: runtime.ruleReport,
     lastSyncError: runtime.lastSyncError,
-    observedBlockedCount: runtime.observedBlockedCount + pendingBlocked,
     limits: getRuleLimits(),
     staticRuleCount: builtinActive ? staticRuleCount : 0,
-    cosmeticFilterCount: settings.enabled ? builtinCosmetics + customStats.cosmetic + listCosmetics : 0,
-    isDevelopmentBuild: !("update_url" in chrome.runtime.getManifest())
+    cosmeticFilterCount: settings.enabled ? builtinCosmetics + customStats.cosmetic + listCosmetics : 0
   };
 }
 
@@ -304,14 +279,7 @@ async function importSettings(data) {
 async function resetSettings() {
   getActiveUpdates().forEach(cancelUpdate);
   await chrome.storage.local.clear();
-  pendingBlocked = 0;
   await initialize();
-  return {};
-}
-
-async function resetStats() {
-  pendingBlocked = 0;
-  await chrome.storage.local.set({ observedBlockedCount: 0 });
   return {};
 }
 
@@ -334,8 +302,7 @@ const UI_HANDLERS = Object.freeze({
   LIST_DETAILS: message => getListDetails(requireString(message.id, "id")),
   EXPORT_SETTINGS: () => getSettings().then(settings => buildExport(settings)),
   IMPORT_SETTINGS: message => importSettings(message.data),
-  RESET_SETTINGS: () => resetSettings(),
-  RESET_STATS: () => resetStats()
+  RESET_SETTINGS: () => resetSettings()
 });
 
 const CONTENT_HANDLERS = Object.freeze({
